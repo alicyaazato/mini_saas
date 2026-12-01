@@ -1,171 +1,111 @@
-**Title:** Hospital Management System Database Infrastructure — A Mini Version
+# Hospital Management System — Mini SaaS
 
-**Date:** 09/2026
+Sistema hospitalar simplificado para estudo de integração entre Java JSP, JDBC, MySQL e Apache Tomcat.
 
-**Status:** Accepted
+![Status](https://img.shields.io/badge/status-accepted-success)
+![Java](https://img.shields.io/badge/Java-JSP%20%2F%20JDBC-orange)
+![Banco](https://img.shields.io/badge/Banco-MySQL-blue)
+![Servidor](https://img.shields.io/badge/Servidor-Apache%20Tomcat-yellow)
 
-**Owner:** Alicya e Monique
+## Sobre o projeto
 
-**Context:** Uma infraestrutura relacional projetada para suprir com eficiência as demandas de um sistema hospitalar/clínico (médicos, especialidades, pacientes, consultas, prontuários e prescrições), apresentada de forma simplificada e modular.
+Este projeto demonstra um fluxo básico de gerenciamento hospitalar em ambiente acadêmico ou de laboratório:
 
-**Decision:** Opta-se por disponibilizar o ambiente pré-configurado para execução e estudo. Na branch do repositório/máquina virtual, inclui-se o Linux configurado com banco de dados para gerenciamento das tabelas hospitalares, pronto para execução de scripts DDL/DML e consultas integradas. O script foi documentado em Bloco de Notas e executado diretamente via prompt de comando (terminal). As credenciais padrão para ambiente de testes são:
+- cadastro de médicos e especialidades;
+- relacionamento entre médicos e especialidades;
+- busca de médicos por nome;
+- estrutura preparada para pacientes, consultas, prontuários e prescrições;
+- integração de páginas JSP com banco MySQL por JDBC.
 
-Acesso à VM: saas / saas
+## Funcionalidades
 
-Acesso ao Banco de Dados: saas / saas
+- apresentar o menu inicial do sistema;
+- listar médicos ainda sem especialidade;
+- relacionar um médico a uma especialidade;
+- buscar médicos pelo nome;
+- consultar CRM, telefone e especialidade;
+- fornecer dados de exemplo para testes.
 
-Servidor Web/Aplicação: admin / saas
+## Tecnologias
 
-O banco de dados está liberado para conexões e execuções via prompt de comando da máquina.
-
-**Consequences:** O utilizador dispõe de uma estrutura de dados relacional pronta para gerenciar fluxos médicos, realizar consultas parametrizadas e migrar a base para novos ambientes conforme a necessidade.
-
-
----
-
-# Instalação
-
-> Credenciais simples (`saas`) servem apenas para laboratório. Não use esta configuração em um servidor exposto à internet.
+| Tecnologia | Uso |
+|---|---|
+| Java JSP | Interface e lógica das páginas web |
+| JDBC | Comunicação com o banco de dados |
+| MySQL | Armazenamento das informações |
+| Apache Tomcat | Hospedagem da aplicação |
+| HTML e CSS | Estrutura e apresentação das páginas |
+| Ubuntu Server | Ambiente da máquina virtual |
 
 ## Estrutura do projeto
 
-| Arquivo | Função |
+| Arquivo ou diretório | Descrição |
 |---|---|
-| `index.html` | Menu inicial (Inserção e Seleção) |
-| `searchFilled.jsp` | Lista os médicos sem especialidade e as especialidades |
-| `insert.jsp` | Grava a relação médico/especialidade e volta para `searchFilled.jsp` |
-| `select.html` / `select.jsp` | Busca médicos pelo nome |
-| `conf/no mysql/script.sql` | Cria o usuário, o banco `hospital`, as tabelas (DDL) e os dados de exemplo (DML) |
-| `conf/tomcat/mini.xml` | Publica o site em `/mini` no Tomcat |
+| `index.html` | Página inicial com acesso às operações |
+| `searchFilled.jsp` | Lista médicos sem especialidade e permite o relacionamento |
+| `insert.jsp` | Grava o relacionamento médico/especialidade |
+| `select.html` | Formulário de busca de médicos |
+| `select.jsp` | Executa a busca e apresenta os resultados |
+| `imagens/` | Botões e recursos visuais |
+| `conf/no mysql/script.sql` | Criação do banco, das tabelas e dos dados de exemplo |
+| `conf/tomcat/mini.xml` | Configuração do contexto `/mini` no Tomcat |
 
-## 1. Programa de máquina virtual (no Windows)
+## Modelo do banco de dados
 
-Basta **um** dos dois.
+O banco `hospital` contém as seguintes tabelas:
 
-### Opção A: VMware Workstation Pro (usado como referência)
+- `especialidades`;
+- `medicos`;
+- `medico_especialidade`;
+- `pacientes`;
+- `consultas`;
+- `prontuarios`;
+- `prescricoes`.
 
-O uso é gratuito, mas o download exige uma conta no portal da Broadcom.
+O script SQL possui instruções DDL para criar a estrutura e instruções DML para inserir registros fictícios.
 
-1. Crie a conta ou entre em <https://support.broadcom.com>.
-2. Abra **My Downloads** > **Free Software Downloads** e procure **VMware Workstation Pro**.
-3. Escolha a versão para Windows (17.5.2 ou mais recente), marque o aceite dos termos e baixe.
-4. Execute o instalador como administrador, siga as telas com as opções padrão e reinicie o computador se for pedido.
+## Instalação
 
-Referência: <https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hype.html>
+Consulte o guia completo em [INSTALACAO.md](INSTALACAO.md). Ele cobre:
 
-### Opção B: Oracle VirtualBox
+- instalação do VMware ou VirtualBox;
+- criação da máquina virtual com Ubuntu Server;
+- instalação de Java, Tomcat e MySQL;
+- configuração do conector JDBC;
+- criação do banco de dados;
+- publicação da aplicação;
+- configuração opcional do administrador do Tomcat;
+- solução de problemas comuns.
 
-No PowerShell, como administrador:
+### Credenciais de laboratório
 
-```powershell
-winget install --id Oracle.VirtualBox --exact
+| Serviço | Usuário | Senha |
+|---|---|---|
+| Máquina virtual | `saas` | `saas` |
+| Banco de dados | `saas` | `saas` |
+| Administrador do Tomcat | `admin` | `saas` |
+
+> Estas credenciais são vulneráveis e devem ser usadas apenas em ambiente isolado de estudos.
+
+## Uso rápido
+
+Depois da instalação, acesse:
+
+```text
+http://IP_DA_MAQUINA_VIRTUAL:8080/mini
 ```
 
-Ou baixe o instalador em <https://www.virtualbox.org/wiki/Downloads>.
+Na página inicial:
 
-> Se o Windows estiver com Hyper-V, WSL2 ou Docker ativos, a máquina virtual pode ficar mais lenta.
+1. clique em **Inserção** para relacionar um médico a uma especialidade;
+2. clique em **Seleção** para pesquisar médicos pelo nome;
+3. utilize o botão **Encontrar** para exibir os resultados.
 
-## 2. Criar a máquina virtual com Ubuntu Server
+## Autores
 
-1. Baixe a imagem `ubuntu-26.04-live-server-amd64.iso` em <https://ubuntu.com/download/server>.
-2. Crie uma máquina virtual nova usando essa imagem, com 2 processadores, 4 GB de RAM e disco de 20 GB.
-3. Rede:
-   - **VMware:** mantenha o padrão (NAT).
-   - **VirtualBox:** troque para **Placa em modo Bridge** (*Bridged Adapter*). Com o NAT padrão, o Windows não acessa a máquina virtual.
-4. No instalador do Ubuntu:
-   - escolha **Ubuntu Server**;
-   - use o disco inteiro;
-   - preencha nome, servidor, usuário e senha com `saas`;
-   - marque **Install OpenSSH server**.
-5. Ao terminar, remova a imagem de instalação e reinicie.
+- Alicya
+- Monique
 
-Se o teclado ficar trocado, execute `sudo dpkg-reconfigure keyboard-configuration`.
+## Aviso
 
-## 3. Instalar Java, Tomcat e MySQL (dentro da VM)
-
-```bash
-sudo apt-get update
-sudo apt-get install aptitude
-sudo aptitude install openjdk-26-jdk
-sudo aptitude install tomcat10 tomcat10-admin tomcat10-docs tomcat10-examples
-sudo aptitude install mysql-server
-ip address        # anote o IP da máquina virtual
-```
-
-## 4. Conector JDBC do MySQL
-
-Sem o conector, o site não acessa o banco.
-
-1. No Windows, baixe o **Connector/J** em <https://dev.mysql.com/downloads/connector/j/>, escolhendo *Ubuntu Linux* (arquivo `.deb`).
-2. Envie o arquivo para a VM (PowerShell, na pasta do download; troque `IP_DA_VM`):
-
-```powershell
-scp mysql-connector-j_*.deb saas@IP_DA_VM:/home/saas/
-```
-
-Se o PowerShell não expandir o `*`, digite o nome completo do arquivo.
-
-3. Na VM:
-
-```bash
-sudo dpkg -i ~/mysql-connector-j_*.deb
-sudo cp /usr/share/java/mysql-connector-j*.jar /usr/share/tomcat10/lib/
-```
-
-**Alternativa**, caso não haja `.deb` para a sua versão do Ubuntu: baixe o `.jar` direto na VM.
-
-```bash
-sudo wget -P /usr/share/tomcat10/lib/ https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/9.4.0/mysql-connector-j-9.4.0.jar
-```
-
-## 5. Publicar o projeto
-
-No PowerShell do Windows, na pasta que **contém** a pasta `mini_saas`:
-
-```powershell
-scp -r mini_saas saas@IP_DA_VM:/home/saas/
-```
-
-Na VM (ou por `ssh saas@IP_DA_VM`):
-
-```bash
-cd ~/mini_saas
-
-# banco de dados
-sudo mysql < "conf/no mysql/script.sql"
-
-# arquivos do site
-sudo mkdir -p /opt/tomcat10/mini_saas
-sudo cp -r index.html select.html select.jsp searchFilled.jsp insert.jsp imagens /opt/tomcat10/mini_saas/
-sudo chmod -R a+rX /opt/tomcat10/mini_saas
-
-# contexto do Tomcat
-sudo cp conf/tomcat/mini.xml /var/lib/tomcat10/conf/Catalina/localhost/
-
-sudo systemctl restart tomcat10
-```
-
-No navegador do Windows, abra `http://IP_DA_VM:8080/mini`.
-
-## 6. Usuário administrador do Tomcat (opcional)
-
-Edite `sudo nano /etc/tomcat10/tomcat-users.xml` e acrescente, antes de `</tomcat-users>`:
-
-```xml
-<role rolename="manager-gui"/>
-<role rolename="admin-gui"/>
-<user username="admin" password="saas" roles="manager-gui,admin-gui"/>
-```
-
-Depois, execute `sudo systemctl restart tomcat10`.
-
-## Problemas comuns
-
-| Sintoma | O que fazer |
-|---|---|
-| A página não abre | `systemctl status tomcat10` e confira o IP com `ip address` |
-| Erro `com.mysql.cj.jdbc.Driver` | Refaça o passo 4 e reinicie o Tomcat |
-| `Access denied for user 'saas'` | Confira se o script do banco foi executado sem erros |
-| `Access denied for user 'saas'@'127.0.0.1'` | Verifique se há `skip-name-resolve` na configuração do MySQL; remova a linha e execute `sudo systemctl restart mysql` |
-| Preciso recriar o banco | `sudo mysql -e "DROP DATABASE hospital"` e execute o script de novo (**apaga os dados**) |
-| Outros erros | `sudo journalctl -u tomcat10 -n 50` |
+Projeto educacional desenvolvido para ambiente controlado. Não é recomendado utilizar as credenciais padrão ou expor a configuração atual diretamente à internet.
